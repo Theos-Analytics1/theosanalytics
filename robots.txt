@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://theosanalytics.co/sitemap.xml
+Sitemap: https://theos-analytics1.github.io/theosanalytics/sitemap.xml

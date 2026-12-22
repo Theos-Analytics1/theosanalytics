@@ -1,723 +1,262 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Theos Analytics Services — Competitor Intelligence, Market Research, Growth Strategy, Sales Analytics, Lead Intelligence, Investor Reports.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Services | Theos Analytics</title>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/shared.css">
-<style>
-/* ── SERVICES PAGE ── */
-.services-hero-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:56px; }
-.shc {
-  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
-  border-radius:12px; padding:22px 20px; transition:all .3s; cursor:default;
-}
-.shc:hover { background:rgba(255,255,255,.09); border-color:rgba(37,99,235,.4); transform:translateY(-2px); }
-.shc-icon { font-size:24px; margin-bottom:12px; display:block; }
-.shc-title { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:white; margin-bottom:6px; }
-.shc-desc { font-size:12px; color:rgba(255,255,255,.4); line-height:1.6; }
-.shc-price { font-family:'DM Mono',monospace; font-size:10px; color:var(--teal2); margin-top:10px; letter-spacing:.06em; }
+<meta name="description" content="Competitor intelligence, market entry research, growth strategy, sales and lead intelligence, investor reports and BI dashboards. Clear scope, prices and turnaround.">
 
-/* Service detail sections */
-.svc-section { padding:100px 0; border-bottom:1px solid var(--rule); }
-.svc-section:last-of-type { border-bottom:none; }
-.svc-section:nth-child(even) { background:var(--surface); }
-.svc-section:nth-child(odd) { background:var(--bg); }
-.svc-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
-.svc-layout.flip { direction:rtl; }
-.svc-layout.flip > * { direction:ltr; }
-.svc-tag { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--electric); margin-bottom:14px; display:block; }
-.svc-title { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--navy); margin-bottom:16px; line-height:1.1; }
-.svc-desc { font-size:14px; color:var(--muted); line-height:1.85; margin-bottom:24px; }
-.svc-features { list-style:none; margin-bottom:28px; }
-.svc-features li { font-size:13.5px; color:var(--ink2); padding:8px 0; border-bottom:1px solid var(--rule); display:flex; align-items:baseline; gap:10px; }
-.svc-features li::before { content:'→'; color:var(--electric); font-size:10px; flex-shrink:0; font-family:'DM Mono',monospace; }
-.svc-price-tag { display:inline-flex; align-items:center; gap:8px; background:var(--electric-lt); border:1px solid rgba(37,99,235,.2); border-radius:999px; padding:7px 18px; font-family:'DM Mono',monospace; font-size:11px; color:var(--electric); letter-spacing:.06em; margin-bottom:22px; }
-.svc-cta { display:inline-flex; align-items:center; gap:8px; }
+<link rel="canonical" href="https://theos-analytics1.github.io/theosanalytics/services.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Theos Analytics">
+<meta property="og:title" content="Services | Theos Analytics">
+<meta property="og:description" content="Competitor intelligence, market entry research, growth strategy, sales and lead intelligence, investor reports and BI dashboards. Clear scope, prices and turnaround.">
+<meta property="og:url" content="https://theos-analytics1.github.io/theosanalytics/services.html">
+<meta property="og:image" content="https://theos-analytics1.github.io/theosanalytics/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theos-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 
-/* Visual cards */
-.svc-visual { position:relative; }
-.svc-card-main {
-  background:var(--surface); border:1px solid var(--rule); border-radius:16px;
-  padding:28px; box-shadow:0 8px 40px rgba(0,0,0,.08);
-}
-.svc-card-float {
-  position:absolute; background:white; border:1px solid var(--rule);
-  border-radius:12px; padding:14px 18px; box-shadow:0 8px 28px rgba(0,0,0,.12);
-  font-size:12.5px;
-}
-.svc-card-float.top-right { top:-18px; right:-20px; }
-.svc-card-float.bot-left  { bottom:-18px; left:-20px; }
-.float-num { font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; color:var(--navy); line-height:1; }
-.float-lbl { font-size:10px; color:var(--muted); margin-top:2px; font-family:'DM Mono',monospace; letter-spacing:.06em; }
-
-/* Bar chart visual */
-.vis-bars { display:flex; align-items:flex-end; gap:8px; height:120px; }
-.vis-bar { flex:1; border-radius:4px 4px 0 0; position:relative; min-width:0; }
-.vis-bar-lbl { position:absolute; bottom:-18px; left:50%; transform:translateX(-50%); font-size:8.5px; font-family:'DM Mono',monospace; color:var(--muted); white-space:nowrap; }
-.vis-bar-val { position:absolute; top:-18px; left:50%; transform:translateX(-50%); font-size:9px; font-family:'DM Mono',monospace; color:var(--navy); font-weight:500; }
-
-/* Line chart visual */
-.vis-line-wrap { padding:8px 0; }
-.vis-line-label { font-family:'DM Mono',monospace; font-size:8.5px; color:var(--faint); letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
-
-/* Feature chip grid */
-.feat-chips { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
-.feat-chip { background:var(--bg); border:1px solid var(--rule); border-radius:8px; padding:12px 14px; display:flex; align-items:flex-start; gap:10px; }
-.feat-chip-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
-.feat-chip-title { font-family:'Syne',sans-serif; font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:2px; }
-.feat-chip-desc { font-size:11px; color:var(--muted); line-height:1.5; }
-
-/* Automation pipeline visual */
-.pipeline { display:flex; flex-direction:column; gap:8px; }
-.pipe-step { display:flex; align-items:center; gap:12px; background:var(--bg); border:1px solid var(--rule); border-radius:8px; padding:12px 16px; }
-.pipe-step-icon { width:34px; height:34px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
-.pipe-step-title { font-size:12.5px; font-weight:600; color:var(--navy); font-family:'Syne',sans-serif; }
-.pipe-step-sub { font-size:11px; color:var(--muted); }
-.pipe-arrow { text-align:center; color:var(--electric); font-size:14px; line-height:1; }
-
-/* Zero retention badge */
-.zero-badge { background:linear-gradient(135deg,var(--emerald),#10b981); border-radius:10px; padding:18px 20px; display:flex; align-items:center; gap:14px; margin-top:16px; }
-.zero-badge-icon { font-size:24px; }
-.zero-badge-title { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:white; margin-bottom:2px; }
-.zero-badge-desc { font-size:11.5px; color:rgba(255,255,255,.75); line-height:1.4; }
-
-/* Compare table */
-.compare-table { width:100%; border-collapse:collapse; margin-top:16px; font-size:12.5px; }
-.compare-table th { background:var(--navy); color:white; padding:10px 14px; text-align:left; font-family:'Syne',sans-serif; font-size:12px; font-weight:700; }
-.compare-table td { padding:9px 14px; border-bottom:1px solid var(--rule); color:var(--muted); }
-.compare-table td:first-child { color:var(--ink); font-weight:500; }
-.compare-table .check { color:var(--emerald); font-weight:700; }
-.compare-table .cross { color:var(--faint); }
-.compare-table tr:hover td { background:var(--bg); }
-
-/* CTA strip */
-.cta-strip { background:linear-gradient(135deg,var(--navy),#162952); padding:80px 0; text-align:center; }
-.cta-strip h2 { color:white; margin-bottom:16px; }
-.cta-strip p { color:rgba(255,255,255,.5); max-width:480px; margin:0 auto 36px; font-size:1rem; line-height:1.75; }
-
-@media(max-width:960px) {
-  .services-hero-grid { grid-template-columns:1fr 1fr; }
-  .svc-layout, .svc-layout.flip { grid-template-columns:1fr; direction:ltr; gap:40px; }
-  .feat-chips { grid-template-columns:1fr; }
-  .svc-card-float { display:none; }
-}
-@media(max-width:600px) {
-  .services-hero-grid { grid-template-columns:1fr; }
-}
-</style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav id="nav" class="light-nav">
-  <div class="nav-inner">
-    <a class="logo" href="index.html">
-      <div class="logo-mark">
-        <svg viewBox="0 0 36 36" fill="none">
-          <rect x="3"  y="22" width="6"  height="10" rx="1" fill="rgba(255,255,255,.9)"/>
-          <rect x="11" y="16" width="6"  height="16" rx="1" fill="rgba(255,255,255,.7)"/>
-          <rect x="19" y="10" width="6"  height="22" rx="1" fill="rgba(255,255,255,.5)"/>
-          <rect x="27" y="18" width="6"  height="14" rx="1" fill="rgba(255,255,255,.7)"/>
-          <polyline points="6,20 14,13 22,7 30,15" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="6"  cy="20" r="2" fill="#06b6d4"/>
-          <circle cx="14" cy="13" r="2" fill="#06b6d4"/>
-          <circle cx="22" cy="7"  r="2" fill="#f59e0b"/>
-          <circle cx="30" cy="15" r="2" fill="#06b6d4"/>
-        </svg>
-      </div>
-      <div class="logo-name">Theos<span>Analytics</span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Theos Analytics home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><circle cx="32" cy="32" r="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M32 17v15l9 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="4.5" fill="#0b88a6" stroke="#fff" stroke-width="1.5"/></svg>
+      Theos Analytics
     </a>
-    <ul class="nav-links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="services.html" class="active">Services</a></li>
-      <li><a href="portfolio.html">Case Studies</a></li>
-      <li><a href="index.html#companies">Clients</a></li>
-      <li><a href="intelligence.html">Intelligence</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="index.html#pricing">Pricing</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <span class="nav-contact mono">hello@theosanalytics.co</span>
-      <a href="contact.html" class="nav-cta">Engage Us →</a>
-      <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
-    </div>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="services.html" aria-current="page">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+      <a class="btn accent" href="contact.html">Book a discovery call</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html#about" onclick="toggleMenu()">About</a>
-  <a href="services.html" onclick="toggleMenu()">Services</a>
-  <a href="portfolio.html" onclick="toggleMenu()">Case Studies</a>
-  <a href="team.html" onclick="toggleMenu()">Team</a>
-  <a href="index.html#pricing" onclick="toggleMenu()">Pricing</a>
-  <a href="contact.html" onclick="toggleMenu()">Contact</a>
-</div>
-
-<!-- PAGE HERO -->
-<div class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="wrap page-hero-inner">
-    <div class="breadcrumb reveal"><a href="index.html">Home</a><span>/</span><span>Services</span></div>
-    <div class="eyebrow light reveal">What We Deliver</div>
-    <h1 class="reveal d1">Six intelligence<br>service lines.<br><span style="background:linear-gradient(135deg,#3b82f6,#06b6d4,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">One firm.</span></h1>
-    <p class="reveal d2">From competitor benchmarking to automated sales trend analytics — every service is designed to replace guesswork with structured, evidence-based intelligence your team can act on immediately.</p>
-    <div class="services-hero-grid reveal d3">
-      <div class="shc" onclick="location.href='#competitive'">
-        <span class="shc-icon">🔬</span>
-        <div class="shc-title">Competitor Intelligence</div>
-        <div class="shc-desc">Who's winning in your market, how, and where the gaps are.</div>
-        <div class="shc-price">From $150 per report</div>
-      </div>
-      <div class="shc" onclick="location.href='#market'">
-        <span class="shc-icon">🌐</span>
-        <div class="shc-title">Market Entry Research</div>
-        <div class="shc-desc">Feasibility, opportunity sizing, and regulatory landscape for new markets.</div>
-        <div class="shc-price">From $500 per study</div>
-      </div>
-      <div class="shc" onclick="location.href='#growth'">
-        <span class="shc-icon">📈</span>
-        <div class="shc-title">Business Growth Strategy</div>
-        <div class="shc-desc">Revenue levers, expansion pathways, and strategic recommendations.</div>
-        <div class="shc-price">From $750 per engagement</div>
-      </div>
-      <div class="shc" onclick="location.href='#analytics'">
-        <span class="shc-icon">⚡</span>
-        <div class="shc-title">Sales & Trend Analytics</div>
-        <div class="shc-desc">Automated sales tracking, live projections, and inbox delivery.</div>
-        <div class="shc-price">From $300/month</div>
-      </div>
-      <div class="shc" onclick="location.href='#sales'">
-        <span class="shc-icon">🎯</span>
-        <div class="shc-title">Sales Lead Intelligence</div>
-        <div class="shc-desc">B2B lead databases with decision-maker profiles and pain point mapping.</div>
-        <div class="shc-price">From $400 per database</div>
-      </div>
-      <div class="shc" onclick="location.href='#investor'">
-        <span class="shc-icon">📋</span>
-        <div class="shc-title">Investor & Board Reports</div>
-        <div class="shc-desc">Feasibility studies, investor briefs, and due diligence support.</div>
-        <div class="shc-price">From $1,000 per report</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════
-   SERVICE 01 — COMPETITOR INTEL
-══════════════════════════ -->
-<div class="svc-section" id="competitive">
+</header>
+<main id="main">
+<section class="page-hero" style="padding-bottom:0">
   <div class="wrap">
-    <div class="svc-layout">
-      <div class="reveal">
-        <span class="svc-tag">Service 01 · Competitor Intelligence</span>
-        <div class="svc-price-tag">From $150 · 3–5 day turnaround</div>
-        <h2 class="svc-title">Know exactly where<br>your competitors are winning.</h2>
-        <p class="svc-desc">Most businesses know their competitors exist. Few know precisely how they're gaining market share, which customer segments they're targeting, what their pricing strategy actually is, or where their vulnerabilities lie. Theos Analytics changes that.</p>
-        <p class="svc-desc">We go beyond surface-level Google research — pulling annual reports, SimilarWeb traffic data, SEMrush keyword intelligence, pricing audits, LinkedIn positioning analysis, and consumer sentiment — synthesised into a structured report that tells you exactly what to do next.</p>
-        <ul class="svc-features">
-          <li>Deep-dive on 3–10 direct competitors across positioning, pricing, digital, product, and customer acquisition</li>
-          <li>SWOT, Porter's 5 Forces, and competitive threat scoring matrix</li>
-          <li>Market share analysis with trajectory data</li>
-          <li>Competitor vulnerability mapping — where they're weak, where you can win</li>
-          <li>Strategic counter-move recommendations, ranked by expected impact</li>
+    <div class="eyebrow in" style="--d:0s">Services</div>
+    <h1 class="in" style="--d:.1s">Seven ways to replace guesswork with <em>evidence</em>.</h1>
+    <p class="lead in" style="--d:.2s">From competitor benchmarking to dashboards built on your own data, each service is scoped, priced and delivered with a clear output your team can act on straight away.</p>
+    <div class="btn-row in" style="--d:.3s;margin-top:28px"><a class="btn accent" href="contact.html">Book a discovery call</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+  </div>
+</section>
+
+<section style="padding-block:clamp(40px,6vw,72px) 0">
+  <div class="wrap">
+    <div class="cards">
+      <a class="card spot rv" href="#competitor"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Competitor Intelligence</h3><p>Know where competitors are winning.</p><div class="price"><b>From $150</b><span>3 to 5 days</span></div></a>
+      <a class="card spot rv" href="#analytics"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Sales &amp; Trend Analytics</h3><p>Your store's pulse, delivered each morning.</p><div class="price"><b>From $300 / month</b><span>Automated</span></div></a>
+      <a class="card spot rv" href="#market-entry"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><h3>Market Entry Research</h3><p>Enter new markets with evidence.</p><div class="price"><b>From $500</b><span>7 to 10 days</span></div></a>
+      <a class="card spot rv" href="#growth"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Business Growth Strategy</h3><p>A roadmap for the next 12 to 24 months.</p><div class="price"><b>From $750</b><span>10 days</span></div></a>
+      <a class="card spot rv" href="#leads"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h3>Sales Lead Intelligence</h3><p>B2B research that opens conversations.</p><div class="price"><b>From $400</b><span>5 days</span></div></a>
+      <a class="card spot rv" href="#investor"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Investor &amp; Board Reports</h3><p>Intelligence that moves decisions.</p><div class="price"><b>From $1,000</b><span>10 to 14 days</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-block:clamp(40px,6vw,72px) 0">
+  <div class="wrap">
+
+    <article class="svc" id="competitor">
+      <div class="svc-copy rv">
+        <div class="eyebrow">Competitor Intelligence</div>
+        <h2>Know exactly where your competitors are <em>winning</em>.</h2>
+        <div class="svc-meta"><span class="tag">From $150</span><span class="tag">3 to 5 day turnaround</span></div>
+        <p>Most businesses know their competitors exist. Few know how they are gaining share, which segments they target, what their pricing really is, or where they are vulnerable. We go beyond a quick search: annual reports, SimilarWeb traffic, SEMrush keyword data, pricing audits and positioning analysis, brought together into a structured report that says what to do next.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Deep-dive on 3 to 10 direct competitors across positioning, pricing, digital, product and acquisition</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>SWOT, Porter's Five Forces and a competitive threat scoring matrix</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Market share analysis with trajectory data</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Vulnerability mapping: where they are weak and where you can win</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Counter-move recommendations ranked by expected impact</li>
         </ul>
-        <div class="svc-cta">
-          <a href="contact.html" class="btn btn-primary">Order This Report</a>
-          <a href="portfolio.html" class="btn btn-ghost-blue" style="margin-left:10px;">See Examples</a>
-        </div>
+        <a class="btn accent" href="contact.html">Order this report</a>
       </div>
-      <div class="svc-visual reveal d2">
-        <div class="svc-card-main">
-          <div style="font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-bottom:16px;">Competitive Threat Index — Sample Output</div>
-          <div class="vis-bars" id="compBars">
-            <!-- JS rendered -->
-          </div>
-          <div style="margin-top:28px;display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--rule);">
-              <span>Competitor A</span><span style="color:var(--rose);font-weight:600;">HIGH THREAT</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--rule);">
-              <span>Competitor B</span><span style="color:var(--gold);font-weight:600;">MEDIUM</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 0;">
-              <span>Competitor C</span><span style="color:var(--emerald);font-weight:600;">LOW THREAT</span>
-            </div>
-          </div>
-        </div>
-        <div class="svc-card-float top-right">
-          <div class="float-num">5</div>
-          <div class="float-lbl">Frameworks Applied</div>
-        </div>
-        <div class="svc-card-float bot-left">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:16px;">✓</span>
-            <div><div class="float-num" style="font-size:1rem;">Board-Ready</div><div class="float-lbl">Executive PDF Output</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+      <div class="svc-viz rv"><h4>Competitive threat index · sample output</h4>
+        <div class="mini-row"><span>Competitor A</span><span class="lvl hi">HIGH THREAT</span></div>
+        <div class="mini-row"><span>Competitor B</span><span class="lvl md">MEDIUM</span></div>
+        <div class="mini-row"><span>Competitor C</span><span class="lvl lo">LOW THREAT</span></div>
+        <p class="muted" style="font-size:.84rem;margin:16px 0 0">Five frameworks applied. Delivered as a board-ready executive PDF.</p></div>
+    </article>
 
-<!-- ══════════════════════════
-   SERVICE 02 — SALES & TREND ANALYTICS
-   (theoanalytics.app inspired)
-══════════════════════════ -->
-<div class="svc-section" id="analytics">
-  <div class="wrap">
-    <div class="svc-layout flip">
-      <div class="svc-visual reveal">
-        <div class="svc-card-main">
-          <div style="font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-bottom:14px;">Live Sales Intelligence — Sample Dashboard</div>
-          <!-- Mini live dashboard -->
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
-            <div style="background:var(--bg);border-radius:8px;padding:12px;text-align:center;">
-              <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--navy);">$24.6K</div>
-              <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Today's Revenue</div>
-              <div style="font-size:11px;color:var(--emerald);margin-top:2px;">↑ 18% vs yesterday</div>
-            </div>
-            <div style="background:var(--bg);border-radius:8px;padding:12px;text-align:center;">
-              <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--navy);">312</div>
-              <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Orders Today</div>
-              <div style="font-size:11px;color:var(--emerald);margin-top:2px;">↑ 24 vs last week</div>
-            </div>
-            <div style="background:var(--bg);border-radius:8px;padding:12px;text-align:center;">
-              <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--navy);">$41.2K</div>
-              <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">EOD Projection</div>
-              <div style="font-size:11px;color:var(--electric);margin-top:2px;">On track ✓</div>
-            </div>
-          </div>
-          <!-- Hourly chart -->
-          <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;">Hourly Sales — Today</div>
-          <svg viewBox="0 0 320 80" style="width:100%;height:80px;">
-            <defs>
-              <linearGradient id="salesGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#2563eb;stop-opacity:.25"/>
-                <stop offset="100%" style="stop-color:#2563eb;stop-opacity:0"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,70 C20,65 40,60 60,55 C80,50 100,45 120,38 C140,31 160,42 180,35 C200,28 220,20 240,22 C260,24 280,18 320,12 L320,80 L0,80 Z" fill="url(#salesGrad)"/>
-            <path d="M0,70 C20,65 40,60 60,55 C80,50 100,45 120,38 C140,31 160,42 180,35 C200,28 220,20 240,22 C260,24 280,18 320,12" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <div class="zero-badge" style="margin-top:14px;">
-            <span class="zero-badge-icon">🔒</span>
-            <div>
-              <div class="zero-badge-title">Zero Data Retention — Guaranteed</div>
-              <div class="zero-badge-desc">We process your data in memory. Nothing is stored on our servers. Total privacy, every time.</div>
-            </div>
-          </div>
-        </div>
-        <div class="svc-card-float top-right">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span style="width:8px;height:8px;border-radius:50%;background:#2ecc71;display:inline-block;animation:pulse 2s infinite;"></span>
-            <div><div class="float-num" style="font-size:.95rem;">Live</div><div class="float-lbl">Real-time tracking</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal d1">
-        <span class="svc-tag">Service 02 · Sales & Trend Analytics</span>
-        <div class="svc-price-tag">From $300/month · Automated delivery</div>
-        <h2 class="svc-title">Monitor your store's pulse<br>without lifting a finger.</h2>
-        <p class="svc-desc">Theos Analytics tracks your hourly sales, live end-of-day projections, and revenue metrics — turning raw data from your Shopify, WooCommerce, or CRM system into clear, actionable business intelligence. No dashboards to check, no spreadsheets to update.</p>
-        <p class="svc-desc">Inspired by the automated analytics model pioneered by <strong>theoanalytics.app</strong>, our Sales & Trend Analytics service delivers high-level summaries straight to your inbox exactly when you need them — before your morning coffee, every single day.</p>
-
-        <div class="feat-chips">
-          <div class="feat-chip">
-            <span class="feat-chip-icon">📊</span>
-            <div>
-              <div class="feat-chip-title">Hourly Sales Tracking</div>
-              <div class="feat-chip-desc">Monitor your store's pulse in real time. Hourly revenue, order count, and AOV tracked automatically.</div>
-            </div>
-          </div>
-          <div class="feat-chip">
-            <span class="feat-chip-icon">🎯</span>
-            <div>
-              <div class="feat-chip-title">Live EOD Projections</div>
-              <div class="feat-chip-desc">See your end-of-day revenue projection updated hourly. Know if you're on track before the day ends.</div>
-            </div>
-          </div>
-          <div class="feat-chip">
-            <span class="feat-chip-icon">📬</span>
-            <div>
-              <div class="feat-chip-title">Automated Inbox Delivery</div>
-              <div class="feat-chip-desc">Receive high-level summaries delivered straight to your inbox every morning. The critical numbers, right out of the box.</div>
-            </div>
-          </div>
-          <div class="feat-chip">
-            <span class="feat-chip-icon">🔒</span>
-            <div>
-              <div class="feat-chip-title">Zero Data Retention</div>
-              <div class="feat-chip-desc">We connect via API and process numbers in memory. We never store your historical sales data. Total privacy, guaranteed.</div>
-            </div>
-          </div>
-          <div class="feat-chip">
-            <span class="feat-chip-icon">📉</span>
-            <div>
-              <div class="feat-chip-title">Trend & Anomaly Detection</div>
-              <div class="feat-chip-desc">Automatic alerts when sales dip below forecast, or spike above normal — so you can react in real time.</div>
-            </div>
-          </div>
-          <div class="feat-chip">
-            <span class="feat-chip-icon">🔌</span>
-            <div>
-              <div class="feat-chip-title">Seamless API Integration</div>
-              <div class="feat-chip-desc">Connects to Shopify, WooCommerce, and most CRM platforms via API. Setup takes under 30 minutes.</div>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:24px;">
-          <a href="contact.html" class="btn btn-primary">Start Sales Analytics</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════
-   SERVICE 03 — MARKET ENTRY
-══════════════════════════ -->
-<div class="svc-section" id="market">
-  <div class="wrap">
-    <div class="svc-layout">
-      <div class="reveal">
-        <span class="svc-tag">Service 03 · Market Entry Research</span>
-        <div class="svc-price-tag">From $500 · 7–10 day turnaround</div>
-        <h2 class="svc-title">Enter new markets with<br>evidence, not instinct.</h2>
-        <p class="svc-desc">Expanding into a new geography, vertical, or customer segment without proper market intelligence is one of the most expensive mistakes a growth company can make. Theos Analytics delivers the structured research that turns a risky bet into a calculated strategic move.</p>
-        <ul class="svc-features">
-          <li>Market sizing — TAM, SAM, SOM with sources cited</li>
-          <li>Competitive landscape in the target market</li>
-          <li>Regulatory and compliance landscape (UK, US, Canada, EU)</li>
-          <li>Customer segment mapping and persona analysis</li>
-          <li>PESTLE analysis for the target geography</li>
-          <li>Entry feasibility score with go/no-go recommendation</li>
-          <li>Recommended market entry strategy (greenfield, partnership, acquisition)</li>
+    <article class="svc" id="analytics">
+      <div class="svc-copy rv">
+        <div class="eyebrow">Sales &amp; Trend Analytics</div>
+        <h2>Monitor your store's pulse without <em>lifting a finger</em>.</h2>
+        <div class="svc-meta"><span class="tag">From $300 / month</span><span class="tag">Automated delivery</span></div>
+        <p>We track hourly sales, live end-of-day projections and revenue metrics from your Shopify, WooCommerce or CRM data, and turn them into a short summary in your inbox before the working day starts. No dashboards to check and no spreadsheets to update.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Hourly revenue, order count and average order value</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>End-of-day revenue projection, updated hourly</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>A morning summary delivered to your inbox</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Alerts when sales drop below forecast or spike above normal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>API connection to Shopify, WooCommerce and most CRM platforms</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Your sales data is processed in memory and is not stored</li>
         </ul>
-        <a href="contact.html" class="btn btn-primary">Commission a Market Study</a>
+        <a class="btn accent" href="contact.html">Start sales analytics</a>
       </div>
-      <div class="svc-visual reveal d2">
-        <div class="svc-card-main">
-          <div style="font-family:'DM Mono',monospace;font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;">Market Opportunity Matrix — Sample</div>
-          <!-- Scatter plot -->
-          <div style="position:relative;height:180px;background:var(--bg);border-radius:8px;overflow:hidden;margin-bottom:12px;">
-            <div style="position:absolute;bottom:20px;left:20px;right:20px;height:1px;background:var(--rule);"></div>
-            <div style="position:absolute;top:10px;bottom:20px;left:50%;width:1px;background:var(--rule);"></div>
-            <div style="position:absolute;font-family:'DM Mono',monospace;font-size:7px;color:var(--faint);bottom:4px;left:16px;">LOW EASE</div>
-            <div style="position:absolute;font-family:'DM Mono',monospace;font-size:7px;color:var(--faint);bottom:4px;right:8px;">HIGH EASE</div>
-            <div style="position:absolute;font-family:'DM Mono',monospace;font-size:7px;color:var(--faint);top:6px;left:54%;">HIGH VALUE</div>
-            <!-- Market dots -->
-            <div style="position:absolute;left:72%;top:22%;width:28px;height:28px;border-radius:50%;background:rgba(37,99,235,.25);border:2px solid var(--electric);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:9px;cursor:pointer;" title="Primary target market"></div>
-            <div style="position:absolute;font-family:'DM Mono',monospace;font-size:7.5px;color:var(--electric);left:72%;top:10%;transform:translateX(-50%);white-space:nowrap;">Primary ★</div>
-            <div style="position:absolute;left:55%;top:40%;width:20px;height:20px;border-radius:50%;background:rgba(217,119,6,.2);border:2px solid var(--gold);transform:translate(-50%,-50%);"></div>
-            <div style="position:absolute;font-family:'DM Mono',monospace;font-size:7px;color:var(--gold);left:58%;top:28%;white-space:nowrap;">Secondary</div>
-            <div style="position:absolute;left:28%;top:35%;width:14px;height:14px;border-radius:50%;background:rgba(100,116,139,.15);border:2px solid var(--faint);transform:translate(-50%,-50%);"></div>
-            <div style="position:absolute;font-family:'DM Mono',monospace;font-size:7px;color:var(--faint);left:20%;top:23%;white-space:nowrap;">Avoid</div>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-            <div style="background:var(--electric-lt);border-radius:6px;padding:10px;text-align:center;">
-              <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--electric);">£2.4B</div>
-              <div style="font-size:9.5px;color:var(--muted);">Market TAM</div>
-            </div>
-            <div style="background:var(--teal-lt);border-radius:6px;padding:10px;text-align:center;">
-              <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--teal);">68%</div>
-              <div style="font-size:9.5px;color:var(--muted);">Entry Feasibility</div>
-            </div>
-            <div style="background:var(--gold-lt);border-radius:6px;padding:10px;text-align:center;">
-              <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--gold);">12mo</div>
-              <div style="font-size:9.5px;color:var(--muted);">Break-Even Est.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+      <div class="svc-viz rv"><h4>Morning summary · sample, illustrative figures</h4>
+        <dl class="kv"><dt>Revenue today</dt><dd>$24.6K <span class="up">↑ 18% vs yesterday</span></dd><dt>Orders</dt><dd>312 <span class="up">↑ 24 vs last week</span></dd><dt>EOD projection</dt><dd>$41.2K <span class="up">on track</span></dd></dl>
+        <div class="chart" style="margin-top:20px"><svg viewBox="0 0 400 110" role="img" aria-label="Sample hourly sales bars"><g fill="var(--accent-soft)"><rect x="6" y="78" width="26" height="32" rx="4"/><rect x="40" y="70" width="26" height="40" rx="4"/><rect x="74" y="58" width="26" height="52" rx="4"/><rect x="108" y="46" width="26" height="64" rx="4"/><rect x="142" y="40" width="26" height="70" rx="4"/><rect x="176" y="30" width="26" height="80" rx="4"/><rect x="210" y="36" width="26" height="74" rx="4"/><rect x="244" y="22" width="26" height="88" rx="4"/></g><g fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 4"><rect x="278" y="18" width="26" height="92" rx="4"/><rect x="312" y="26" width="26" height="84" rx="4"/><rect x="346" y="40" width="26" height="70" rx="4"/></g></svg></div>
+        <p class="muted" style="font-size:.82rem;margin-top:8px">Solid bars are hours elapsed. Dashed bars are projected.</p></div>
+    </article>
 
-<!-- ══════════════════════════
-   SERVICE 04 — GROWTH STRATEGY
-══════════════════════════ -->
-<div class="svc-section" id="growth">
-  <div class="wrap">
-    <div class="svc-layout flip">
-      <div class="svc-visual reveal">
-        <div class="svc-card-main">
-          <div style="font-family:'DM Mono',monospace;font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;">Growth Strategy — Ansoff Matrix Output</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-            <div style="background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.2);border-radius:8px;padding:14px;">
-              <div style="font-size:10px;font-weight:700;color:var(--electric);font-family:'Syne',sans-serif;margin-bottom:4px;">Market Penetration</div>
-              <div style="font-size:11px;color:var(--muted);">Grow share in existing markets with existing products. Lowest risk.</div>
-              <div style="margin-top:8px;font-family:'DM Mono',monospace;font-size:9px;color:var(--electric);">RECOMMENDED ✓</div>
-            </div>
-            <div style="background:rgba(8,145,178,.08);border:1px solid rgba(8,145,178,.2);border-radius:8px;padding:14px;">
-              <div style="font-size:10px;font-weight:700;color:var(--teal);font-family:'Syne',sans-serif;margin-bottom:4px;">Product Development</div>
-              <div style="font-size:11px;color:var(--muted);">New products for existing markets. Medium risk, high upside.</div>
-              <div style="margin-top:8px;font-family:'DM Mono',monospace;font-size:9px;color:var(--teal);">CONSIDER Q3 2026</div>
-            </div>
-            <div style="background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.2);border-radius:8px;padding:14px;">
-              <div style="font-size:10px;font-weight:700;color:var(--gold);font-family:'Syne',sans-serif;margin-bottom:4px;">Market Development</div>
-              <div style="font-size:11px;color:var(--muted);">Existing products in new markets. Strong opportunity flagged.</div>
-              <div style="margin-top:8px;font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);">HIGH POTENTIAL</div>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:14px;opacity:.6;">
-              <div style="font-size:10px;font-weight:700;color:var(--muted);font-family:'Syne',sans-serif;margin-bottom:4px;">Diversification</div>
-              <div style="font-size:11px;color:var(--muted);">New products, new markets. Highest risk profile.</div>
-              <div style="margin-top:8px;font-family:'DM Mono',monospace;font-size:9px;color:var(--faint);">NOT YET — REVISIT 2027</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="reveal d1">
-        <span class="svc-tag">Service 04 · Business Growth Strategy</span>
-        <div class="svc-price-tag">From $750 · 10 day turnaround</div>
-        <h2 class="svc-title">A clear strategic<br>roadmap for the next<br>12–24 months.</h2>
-        <p class="svc-desc">We translate market intelligence into a structured growth strategy — identifying which revenue levers are realistic, which customer segments are underserved, and what your team should do first, second, and third.</p>
-        <ul class="svc-features">
-          <li>Ansoff Matrix analysis — which growth path fits your current position</li>
-          <li>BCG Matrix — where to invest, hold, harvest, or divest</li>
-          <li>Revenue optimisation opportunities across pricing, packaging, and channels</li>
-          <li>Customer retention strategy backed by churn and LTV analysis</li>
-          <li>Digital transformation and operational efficiency recommendations</li>
-          <li>5 prioritised strategic actions with expected impact and risk scoring</li>
+    <article class="svc" id="market-entry">
+      <div class="svc-copy rv">
+        <div class="eyebrow">Market Entry Research</div>
+        <h2>Enter new markets with evidence, <em>not instinct</em>.</h2>
+        <div class="svc-meta"><span class="tag">From $500</span><span class="tag">7 to 10 day turnaround</span></div>
+        <p>Expanding into a new geography, vertical or segment without proper intelligence is one of the most expensive mistakes a growth company can make. We turn a risky bet into a calculated strategic move.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Market sizing: TAM, SAM and SOM with sources cited</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Competitive landscape in the target market</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Regulatory and compliance landscape for the UK, US, Canada and EU</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Customer segment mapping and persona analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>PESTLE for the target geography</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Entry feasibility score with a go or no-go recommendation</li>
         </ul>
-        <a href="contact.html" class="btn btn-primary">Build Our Growth Strategy</a>
+        <a class="btn accent" href="contact.html">Commission a market study</a>
       </div>
-    </div>
-  </div>
-</div>
+      <div class="svc-viz rv"><h4>Market opportunity matrix · sample</h4>
+        <div class="matrix"><span style="left:10px;bottom:6px">Low ease</span><span style="right:10px;bottom:6px">High ease</span><span style="left:10px;top:6px">High value</span>
+          <i class="star" style="left:76%;bottom:74%;width:70px;height:70px">Primary</i><i style="left:46%;bottom:56%;width:54px;height:54px">Secondary</i><i style="left:22%;bottom:24%;width:46px;height:46px">Avoid</i></div>
+        <p class="muted" style="font-size:.84rem;margin:16px 0 0">Each report ends with a feasibility score and a recommended entry route: greenfield, partnership or acquisition.</p></div>
+    </article>
 
-<!-- ══════════════════════════
-   SERVICE 05 — SALES LEAD INTELLIGENCE
-══════════════════════════ -->
-<div class="svc-section" id="sales">
-  <div class="wrap">
-    <div class="svc-layout">
-      <div class="reveal">
-        <span class="svc-tag">Service 05 · Sales Lead Intelligence</span>
-        <div class="svc-price-tag">From $400 · 5 day turnaround</div>
-        <h2 class="svc-title">B2B lead research that<br>opens real conversations.</h2>
-        <p class="svc-desc">Generic lead lists don't work. Decision-makers ignore outreach that clearly hasn't done its homework. Theos Analytics builds targeted B2B intelligence databases that give your sales team the context to open with insight — not just a pitch.</p>
-        <p class="svc-desc">Each prospect entry includes company profile, decision-maker names, LinkedIn profiles, estimated revenue, industry pain points, tech stack, and competitor context — everything you need to personalise outreach at scale.</p>
-        <ul class="svc-features">
-          <li>Targeted database of 100–500 qualified prospects per delivery</li>
-          <li>Decision-maker identification — CEO, COO, Heads of relevant departments</li>
-          <li>Company pain point analysis based on sector and size</li>
-          <li>Competitor context — who they currently use, what problems they're solving</li>
-          <li>LinkedIn profiles, email patterns, and outreach recommendations</li>
-          <li>Delivered as Excel / CSV with filtering and scoring built in</li>
+    <article class="svc" id="growth">
+      <div class="svc-copy rv">
+        <div class="eyebrow">Business Growth Strategy</div>
+        <h2>A clear roadmap for the next <em>12 to 24 months</em>.</h2>
+        <div class="svc-meta"><span class="tag">From $750</span><span class="tag">10 day turnaround</span></div>
+        <p>We translate market intelligence into a structured growth strategy: which revenue levers are realistic, which customer segments are underserved, and what your team should do first, second and third.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Ansoff Matrix: which growth path fits your current position</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>BCG Matrix: where to invest, hold, harvest or divest</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Revenue optimisation across pricing, packaging and channels</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Retention strategy backed by churn and lifetime value analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Five prioritised actions with expected impact and risk scoring</li>
         </ul>
-        <a href="contact.html" class="btn btn-primary">Commission Lead Research</a>
+        <a class="btn accent" href="contact.html">Build our growth strategy</a>
       </div>
-      <div class="svc-visual reveal d2">
-        <div class="svc-card-main">
-          <div style="font-family:'DM Mono',monospace;font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;">Lead Intelligence Database — Sample Row</div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <div style="background:linear-gradient(135deg,rgba(37,99,235,.05),rgba(8,145,178,.05));border:1px solid rgba(37,99,235,.15);border-radius:10px;padding:16px;">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
-                <div>
-                  <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--navy);">TechCorp Solutions Ltd</div>
-                  <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--electric);margin-top:2px;">B2B SaaS · London, UK · 85 employees</div>
-                </div>
-                <span style="background:var(--emerald-lt);color:var(--emerald);font-size:10px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;">Score: 94</span>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11.5px;">
-                <div><span style="color:var(--muted);">Decision Maker:</span><br><span style="color:var(--navy);font-weight:600;">James H., CEO</span></div>
-                <div><span style="color:var(--muted);">Est. Revenue:</span><br><span style="color:var(--navy);font-weight:600;">£3.2M–£4.5M</span></div>
-                <div><span style="color:var(--muted);">Pain Point:</span><br><span style="color:var(--navy);font-weight:600;">Data silos, manual reporting</span></div>
-                <div><span style="color:var(--muted);">Current Tool:</span><br><span style="color:var(--navy);font-weight:600;">HubSpot + custom sheets</span></div>
-              </div>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px;font-size:12px;">
-              <div style="font-weight:600;color:var(--navy);font-family:'Syne',sans-serif;margin-bottom:4px;">Outreach Recommendation</div>
-              <div style="color:var(--muted);line-height:1.6;">Lead with the manual reporting pain point — they're actively seeking automation. Reference their Q4 LinkedIn post about "spreadsheet fatigue." Mention [Competitor] as a comparison point.</div>
-            </div>
-          </div>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-            <span style="font-family:'DM Mono',monospace;font-size:9px;padding:4px 10px;background:var(--electric-lt);color:var(--electric);border-radius:999px;">LinkedIn ✓</span>
-            <span style="font-family:'DM Mono',monospace;font-size:9px;padding:4px 10px;background:var(--emerald-lt);color:var(--emerald);border-radius:999px;">Email Verified ✓</span>
-            <span style="font-family:'DM Mono',monospace;font-size:9px;padding:4px 10px;background:var(--gold-lt);color:var(--gold);border-radius:999px;">CRM-Ready ✓</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+      <div class="svc-viz rv"><h4>Ansoff Matrix output · sample</h4>
+        <div class="ansoff"><div class="rec-on"><b>Market penetration</b>Grow share with existing products.<small>Recommended</small></div><div><b>Product development</b>New products for current markets.<small>Consider next</small></div><div><b>Market development</b>Existing products in new markets.<small>High potential</small></div><div><b>Diversification</b>New products, new markets.<small>Not yet, revisit later</small></div></div></div>
+    </article>
 
-<!-- ══════════════════════════
-   SERVICE 06 — INVESTOR REPORTS
-══════════════════════════ -->
-<div class="svc-section" id="investor">
-  <div class="wrap">
-    <div class="svc-layout flip">
-      <div class="svc-visual reveal">
-        <div class="svc-card-main">
-          <div style="font-family:'DM Mono',monospace;font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;">Investor Report — Contents</div>
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(8,145,178,.06));border:1px solid rgba(37,99,235,.15);border-radius:8px;">
-              <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--electric);min-width:28px;">01</span>
-              <span style="font-size:13px;font-weight:600;color:var(--navy);font-family:'Syne',sans-serif;">Executive Summary</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;">
-              <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:28px;">02</span>
-              <span style="font-size:13px;color:var(--ink2);">Market Size & Opportunity Analysis</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;">
-              <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:28px;">03</span>
-              <span style="font-size:13px;color:var(--ink2);">Competitive Landscape</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;">
-              <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:28px;">04</span>
-              <span style="font-size:13px;color:var(--ink2);">Financial Projections & KPI Benchmarks</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;">
-              <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:28px;">05</span>
-              <span style="font-size:13px;color:var(--ink2);">Risk Assessment & Mitigation</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;">
-              <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:28px;">06</span>
-              <span style="font-size:13px;color:var(--ink2);">Strategic Recommendations</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;">
-              <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:28px;">07</span>
-              <span style="font-size:13px;color:var(--ink2);">2-Page Board / Investor Brief</span>
-            </div>
-          </div>
-          <div style="margin-top:16px;padding:12px;background:var(--gold-lt);border:1px solid rgba(217,119,6,.2);border-radius:8px;font-size:12px;color:var(--gold);font-weight:600;">
-            ✓ All reports are board-presentation ready — formatted for immediate distribution to investors or directors.
-          </div>
-        </div>
-      </div>
-      <div class="reveal d1">
-        <span class="svc-tag">Service 06 · Investor & Board Reports</span>
-        <div class="svc-price-tag">From $1,000 · 10–14 day turnaround</div>
-        <h2 class="svc-title">Intelligence that moves<br>investment decisions.</h2>
-        <p class="svc-desc">Whether you're raising a round, presenting to a board, or evaluating an acquisition — your stakeholders need structured, credible, evidence-based intelligence. Theos Analytics produces reports that stand up to scrutiny and move decisions forward.</p>
-        <ul class="svc-features">
-          <li>Business feasibility studies with go/no-go scoring</li>
-          <li>Investor briefing reports formatted for VC and PE audiences</li>
-          <li>Industry outlook and sector intelligence reports</li>
-          <li>Due diligence support — competitive and market analysis</li>
-          <li>Financial KPI benchmarking vs. sector comparables</li>
-          <li>2-page board summary — immediately shareable</li>
+    <article class="svc" id="leads">
+      <div class="svc-copy rv">
+        <div class="eyebrow">Sales Lead Intelligence</div>
+        <h2>B2B lead research that opens <em>real conversations</em>.</h2>
+        <div class="svc-meta"><span class="tag">From $400</span><span class="tag">5 day turnaround</span></div>
+        <p>Generic lead lists do not work, and decision-makers ignore outreach that has clearly not done its homework. We build targeted databases that give your sales team the context to open with insight rather than a pitch.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>100 to 500 qualified prospects per delivery</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Decision-maker identification: CEO, COO and relevant department heads</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Pain point analysis by sector and company size</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Competitor context: who they use now and what they are solving</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Delivered as Excel or CSV with filtering and scoring built in</li>
         </ul>
-        <a href="contact.html" class="btn btn-primary">Commission an Investor Report</a>
+        <a class="btn accent" href="contact.html">Commission lead research</a>
       </div>
+      <div class="svc-viz rv"><h4>Database row · sample, fictional company</h4>
+        <dl class="kv"><dt>Company</dt><dd>Example Software Ltd, B2B SaaS, London</dd><dt>Score</dt><dd>94 of 100</dd><dt>Decision-maker</dt><dd>Chief Executive Officer</dd><dt>Pain point</dt><dd>Data silos, manual reporting</dd><dt>Current tool</dt><dd>CRM plus custom spreadsheets</dd><dt>Outreach angle</dt><dd>Lead with the manual reporting pain point</dd></dl></div>
+    </article>
+
+    <article class="svc" id="investor">
+      <div class="svc-copy rv">
+        <div class="eyebrow">Investor &amp; Board Reports</div>
+        <h2>Intelligence that moves <em>investment decisions</em>.</h2>
+        <div class="svc-meta"><span class="tag">From $1,000</span><span class="tag">10 to 14 day turnaround</span></div>
+        <p>Whether you are raising a round, presenting to a board or weighing an acquisition, your stakeholders need credible, evidence-based intelligence. We produce reports that stand up to scrutiny and move decisions forward.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Feasibility studies with go or no-go scoring</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Investor briefing reports for VC and PE audiences</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Industry outlook and sector intelligence</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Due-diligence support: competitive and market analysis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>A two-page board summary that can be shared immediately</li>
+        </ul>
+        <a class="btn accent" href="contact.html">Commission an investor report</a>
+      </div>
+      <div class="svc-viz rv"><h4>Report contents</h4>
+        <div class="mini-row"><span>Executive summary</span><span class="mono muted">01</span></div><div class="mini-row"><span>Market size and opportunity</span><span class="mono muted">02</span></div><div class="mini-row"><span>Competitive landscape</span><span class="mono muted">03</span></div><div class="mini-row"><span>Financial projections and KPI benchmarks</span><span class="mono muted">04</span></div><div class="mini-row"><span>Risk assessment and mitigation</span><span class="mono muted">05</span></div><div class="mini-row"><span>Strategic recommendations</span><span class="mono muted">06</span></div><div class="mini-row"><span>Two-page board or investor brief</span><span class="mono muted">07</span></div></div>
+    </article>
+
+    <article class="svc" id="dashboards">
+      <div class="svc-copy rv">
+        <div class="eyebrow">Dashboards &amp; KPI Frameworks</div>
+        <h2>Reporting your team <em>trusts</em> on Monday morning.</h2>
+        <div class="svc-meta"><span class="tag">Scoped per project</span><span class="tag">Power BI · Tableau · SQL</span></div>
+        <p>When the intelligence needs to live inside your own data, we design the KPI framework and build the dashboards on top of it. The work draws on about ten years of analytics practice in banking and technology, where definitions have to be exact and numbers have to reconcile.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>KPI frameworks tied to strategy, with owners, definitions and targets</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Interactive dashboards in Power BI or Tableau, backed by SQL</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Data quality checks so the numbers reconcile</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Quality assurance and performance management audits</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Handover and training for your team</li>
+        </ul>
+        <a class="btn accent" href="contact.html">Scope a dashboard project</a>
+      </div>
+      <div class="svc-viz rv"><h4>KPI definition sheet · sample</h4>
+        <dl class="kv"><dt>Metric</dt><dd>Customer retention rate</dd><dt>Definition</dt><dd>Customers active at period end who were active at period start, divided by customers at period start</dd><dt>Source</dt><dd>Billing system, monthly snapshot</dd><dt>Owner</dt><dd>Head of Customer Success</dd><dt>Refresh</dt><dd>Daily, 06:00</dd><dt>Target</dt><dd>Set with you in discovery</dd></dl></div>
+    </article>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">Pricing</div><h2>Start small, or <em>retain</em> us.</h2><p class="lead">Fixed prices for the research services above. For ongoing intelligence, the retainer covers monitoring, lead research and a quarterly strategy review.</p></div>
+    <div class="prices">
+      <div class="price-card rv"><div class="name">Intelligence Starter</div><div class="amt">$150<small>per report</small></div><p class="muted">3 to 5 days</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Competitor snapshot, 3 to 5 firms</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>SWOT or PESTLE</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Executive summary PDF</li></ul><a class="btn ghost" href="contact.html">Get started</a></div>
+      <div class="price-card feat rv"><span class="ribbon">Most requested</span><div class="name">Strategic Intelligence</div><div class="amt">$750<small>per engagement</small></div><p class="muted">7 to 10 days</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Full competitor benchmarking</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>3 to 5 frameworks applied</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>30-page report, deck and Excel KPI dashboard</li></ul><a class="btn" href="contact.html">Engage now</a></div>
+      <div class="price-card rv"><div class="name">Advisory Retainer</div><div class="amt">$3,500<small>per month</small></div><p class="muted">Ongoing</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Monthly competitor tracking</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>200 B2B leads a month</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Quarterly strategy review and 48-hour turnaround</li></ul><a class="btn ghost" href="contact.html">Book a call</a></div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- CTA STRIP -->
-<div class="cta-strip">
-  <div class="wrap">
-    <div class="eyebrow light reveal" style="justify-content:center;">Ready to Start</div>
-    <h2 class="reveal d1">Not sure which service<br>you need? Let's talk.</h2>
-    <p class="reveal d2">Book a free 30-minute discovery call. We'll map your situation and recommend exactly which intelligence service will move the needle fastest for your business.</p>
-    <div class="reveal d3" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-      <a href="contact.html" class="btn btn-primary">Book Discovery Call</a>
-      <a href="index.html#pricing" class="btn btn-outline-white">View Pricing →</a>
-    </div>
-  </div>
-</div>
+<section style="padding-block:0">
+  <div class="wrap"><div class="cta rv"><h2>Not sure which service you <em>need</em>?</h2><p>Book a free 30-minute discovery call. We will map your situation and recommend the service that will move the needle fastest.</p><div class="btn-row"><a class="btn" href="contact.html">Book a discovery call</a><a class="btn ghost" href="portfolio.html">See examples</a></div></div></div>
+</section>
 
-<!-- FOOTER -->
-<footer class="site-footer">
+</main>
+<footer>
   <div class="wrap">
-    <div class="footer-top">
+    <div class="foot">
       <div>
-        <a class="logo" href="index.html" style="display:inline-flex;margin-bottom:4px;">
-          <div class="logo-mark" style="width:36px;height:36px;">
-            <svg viewBox="0 0 36 36" fill="none" style="width:28px;height:28px;">
-              <rect x="3"  y="22" width="6"  height="10" rx="1" fill="rgba(255,255,255,.9)"/>
-              <rect x="11" y="16" width="6"  height="16" rx="1" fill="rgba(255,255,255,.7)"/>
-              <rect x="19" y="10" width="6"  height="22" rx="1" fill="rgba(255,255,255,.5)"/>
-              <rect x="27" y="18" width="6"  height="14" rx="1" fill="rgba(255,255,255,.7)"/>
-              <polyline points="6,20 14,13 22,7 30,15" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <circle cx="6"  cy="20" r="2" fill="#06b6d4"/>
-              <circle cx="14" cy="13" r="2" fill="#06b6d4"/>
-              <circle cx="22" cy="7"  r="2" fill="#f59e0b"/>
-              <circle cx="30" cy="15" r="2" fill="#06b6d4"/>
-            </svg>
-          </div>
-          <span class="logo-name" style="margin-left:10px;">Theos<span>Analytics</span></span>
-        </a>
-        <div class="footer-tagline">Business intelligence and strategic market research — without the consulting firm overhead.</div>
-        <div class="footer-address"><strong>Headquarters</strong>26 Broadway, Manhattan<br>New York, NY 10004, USA</div>
-        <div class="footer-socials">
-          <a class="social-btn" href="#">in</a>
-          <a class="social-btn" href="#">𝕏</a>
-          <a class="social-btn" href="mailto:hello@theosanalytics.co">✉</a>
-        </div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><circle cx="32" cy="32" r="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M32 17v15l9 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="4.5" fill="#0b88a6" stroke="#fff" stroke-width="1.5"/></svg>Theos Analytics</a>
+        <p>Business intelligence and strategic research for growth companies, without the consulting firm overhead.</p>
       </div>
-      <div class="footer-col"><h6>All Services</h6><ul>
-        <li><a href="#competitive">Competitor Intelligence</a></li>
-        <li><a href="#analytics">Sales & Trend Analytics</a></li>
-        <li><a href="#market">Market Entry Research</a></li>
-        <li><a href="#growth">Growth Strategy</a></li>
-        <li><a href="#sales">Sales Lead Intelligence</a></li>
-        <li><a href="#investor">Investor Reports</a></li>
+      <div><h4>Services</h4><ul>
+        <li><a href="services.html#competitor">Competitor intelligence</a></li>
+        <li><a href="services.html#market-entry">Market entry research</a></li>
+        <li><a href="services.html#growth">Growth strategy</a></li>
+        <li><a href="services.html#dashboards">Dashboards and KPIs</a></li>
       </ul></div>
-      <div class="footer-col"><h6>Company</h6><ul>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="team.html">Our Team</a></li>
-        <li><a href="portfolio.html">Case Studies</a></li>
+      <div><h4>Company</h4><ul>
+        <li><a href="portfolio.html">Research portfolio</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul></div>
-      <div class="footer-col"><h6>Contact</h6><ul>
+      <div><h4>Get in touch</h4><ul>
         <li><a href="mailto:hello@theosanalytics.co">hello@theosanalytics.co</a></li>
-        <li><a href="contact.html">Book a Call</a></li>
-        <li><a href="#">Upwork Profile</a></li>
-        <li><a href="index.html#pricing">Pricing</a></li>
+        <li class="muted">UK · US · Canada · Global</li>
+        <li class="muted">Replies within 24 hours, weekdays</li>
       </ul></div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Theos Analytics LLC · All rights reserved · Manhattan, New York</p>
-      <div class="footer-legal">
-        <a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Confidentiality</a>
-      </div>
-    </div>
+    <div class="legal"><span>© 2026 Theos Analytics. All rights reserved.</span><span>Company names in the portfolio belong to their owners.</span></div>
   </div>
 </footer>
-
-<script>
-'use strict';
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>{if(nav)nav.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
-function toggleMenu(){const m=document.getElementById('mobileMenu');const h=document.querySelector('.hamburger');if(!m)return;const o=m.classList.toggle('open');document.body.style.overflow=o?'hidden':'';if(h){const s=h.querySelectorAll('span');if(o){s[0].style.transform='rotate(45deg) translate(5px,5px)';s[1].style.opacity='0';s[2].style.transform='rotate(-45deg) translate(5px,-5px)';}else{s.forEach(x=>{x.style.transform='';x.style.opacity='';}); }}}
-document.addEventListener('click',e=>{const m=document.getElementById('mobileMenu');if(m?.classList.contains('open')&&!e.target.closest('#mobileMenu,#nav'))toggleMenu();});
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-72,behavior:'smooth'});const m=document.getElementById('mobileMenu');if(m?.classList.contains('open'))toggleMenu();});});
-const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.08});
-document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
-
-// Competitor bar chart
-const cb = document.getElementById('compBars');
-if(cb){
-  const data=[{h:88,c:'linear-gradient(to top,#e11d48,#f43f5e)',lbl:'Rival A',v:'88'},{h:72,c:'linear-gradient(to top,#d97706,#f59e0b)',lbl:'Rival B',v:'72'},{h:55,c:'linear-gradient(to top,#0891b2,#06b6d4)',lbl:'Rival C',v:'55'},{h:91,c:'linear-gradient(to top,#7c3aed,#8b5cf6)',lbl:'Rival D',v:'91'},{h:63,c:'linear-gradient(to top,#059669,#10b981)',lbl:'Rival E',v:'63'}];
-  cb.style.cssText='display:flex;align-items:flex-end;gap:8px;height:120px;';
-  data.forEach(d=>{
-    const w=document.createElement('div');
-    w.style.cssText=`flex:1;position:relative;`;
-    const b=document.createElement('div');
-    b.style.cssText=`height:${d.h}%;background:${d.c};border-radius:4px 4px 0 0;transition:height .3s;`;
-    const lbl=document.createElement('div');
-    lbl.style.cssText='position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:8px;font-family:"DM Mono",monospace;color:#94a3b8;white-space:nowrap;';
-    lbl.textContent=d.lbl;
-    const val=document.createElement('div');
-    val.style.cssText='position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:9px;font-family:"DM Mono",monospace;color:#0f172a;font-weight:600;';
-    val.textContent=d.v;
-    w.appendChild(b);w.appendChild(lbl);w.appendChild(val);
-    cb.appendChild(w);
-  });
-}
-
-// Bar animate on scroll
-const bro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-w]').forEach((b,i)=>{b.style.width='0';setTimeout(()=>{b.style.transition=`width 1.3s cubic-bezier(.4,0,.2,1) ${i*80}ms`;b.style.width=b.dataset.w;},100);});bro.unobserve(e.target);});},{threshold:0.3});
-document.querySelectorAll('.chart-animate').forEach(el=>bro.observe(el));
-
-if(window.innerWidth>1024){const glow=Object.assign(document.createElement('div'),{style:'position:fixed;pointer-events:none;z-index:9999;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.06) 0%,transparent 70%);transform:translate(-50%,-50%);transition:left .1s,top .1s;left:-300px;top:-300px;'});document.body.appendChild(glow);document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});}
-</script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

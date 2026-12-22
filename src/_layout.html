@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{base}}
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+{{robots}}
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Theos Analytics">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{site}}/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theos-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+{{extra_head}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Theos Analytics home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><circle cx="32" cy="32" r="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M32 17v15l9 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="4.5" fill="#0b88a6" stroke="#fff" stroke-width="1.5"/></svg>
+      Theos Analytics
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="services.html"{{cur:services}}>Services</a>
+      <a href="portfolio.html"{{cur:portfolio}}>Portfolio</a>
+      <a href="about.html"{{cur:about}}>About</a>
+      <a href="contact.html"{{cur:contact}}>Contact</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+      <a class="btn accent" href="contact.html">Book a discovery call</a>
+    </nav>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--accent)"/><circle cx="32" cy="32" r="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M32 17v15l9 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="4.5" fill="#0b88a6" stroke="#fff" stroke-width="1.5"/></svg>Theos Analytics</a>
+        <p>Business intelligence and strategic research for growth companies, without the consulting firm overhead.</p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="services.html#competitor">Competitor intelligence</a></li>
+        <li><a href="services.html#market-entry">Market entry research</a></li>
+        <li><a href="services.html#growth">Growth strategy</a></li>
+        <li><a href="services.html#dashboards">Dashboards and KPIs</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="portfolio.html">Research portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="mailto:{{email}}">{{email}}</a></li>
+        <li class="muted">UK · US · Canada · Global</li>
+        <li class="muted">Replies within 24 hours, weekdays</li>
+      </ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Theos Analytics. All rights reserved.</span><span>Company names in the portfolio belong to their owners.</span></div>
+  </div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

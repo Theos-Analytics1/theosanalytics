@@ -1,0 +1,13 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Theos Analytics",
+  "description": "Business intelligence and strategic research consultancy providing competitive intelligence, market research and strategic analysis for growth companies.",
+  "url": "{{site}}/",
+  "email": "{{email}}",
+  "areaServed": ["United Kingdom", "United States", "Canada"],
+  "founder": { "@type": "Person", "name": "Abdulwasiu Oluwafemi Ilori" },
+  "serviceType": ["Competitor intelligence", "Market entry research", "Business growth strategy", "Sales and lead intelligence", "Investor and board reports", "Business intelligence dashboards"]
+}
+</script>

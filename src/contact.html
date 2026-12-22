@@ -1,0 +1,39 @@
+<section class="page-hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow in" style="--d:0s">Contact</div>
+    <h1 class="in" style="--d:.1s">Let's build your intelligence <em>edge</em>.</h1>
+    <p class="lead in" style="--d:.2s">Start with a free 30-minute discovery call. No pitch and no pressure: a structured conversation about your market, your competitors and the intelligence that would change a decision.</p>
+  </div>
+</section>
+
+<section style="padding-block:clamp(40px,6vw,72px) 0">
+  <div class="wrap">
+    <div class="contact">
+      <div class="rv">
+        <div class="eyebrow">Reach us</div>
+        <h2 style="font-size:clamp(1.9rem,3.6vw,2.6rem)">Email is the fastest route.</h2>
+        <div class="ways">
+          <div class="way"><span class="ico">{{icon:mail}}</span><div><small>Email</small><b>{{email}}</b><button class="copy" type="button" data-copy="{{email}}">Copy</button></div></div>
+          <div class="way"><span class="ico">{{icon:clock}}</span><div><small>Response time</small><b>Within 24 hours on business days</b></div></div>
+          <div class="way"><span class="ico">{{icon:globe}}</span><div><small>Markets</small><b>UK, US, Canada and global</b></div></div>
+          <div class="way"><span class="ico">{{icon:doc}}</span><div><small>You receive</small><b>PDF report, deck or Excel dashboard</b></div></div>
+        </div>
+      </div>
+      <form class="form rv" id="enquiry" novalidate>
+        <h2>Start your engagement</h2>
+        <p>Tell us a little about what you need. We will reply with a proposed scope.</p>
+        <div class="fg"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required></div>
+        <div class="fg"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name"></div>
+        <div class="fg"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required></div>
+        <div class="fg"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="fg full"><label for="service">Service of interest</label>
+          <select id="service" name="service">
+            <option>Competitor Intelligence Report</option><option>Market Entry Research</option><option>Business Growth Strategy</option><option>Sales &amp; Trend Analytics</option><option>Sales Lead Intelligence</option><option>Investor / Board Report</option><option>Dashboards &amp; KPI Frameworks</option><option>Advisory Retainer</option><option>Not sure yet</option>
+          </select></div>
+        <div class="fg full"><label for="brief">Brief</label><textarea id="brief" name="brief" placeholder="Your market, your competitors, and the decision you are trying to make."></textarea></div>
+        <button class="btn accent" type="submit">Prepare my enquiry {{icon:arrow}}</button>
+        <p class="hint" id="formStatus" role="status">This opens your email app with the brief filled in, addressed to {{email}}.</p>
+      </form>
+    </div>
+  </div>
+</section>

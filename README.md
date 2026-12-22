@@ -1,156 +1,47 @@
-# Theos Analytics — Official Website
+# Theos Analytics website
 
-**Business Intelligence & Strategic Research**  
-26 Broadway, Manhattan, New York, NY 10004
+Business intelligence and strategic research consultancy. Static site for GitHub Pages: no framework, no dependencies.
 
----
+Live at https://theos-analytics1.github.io/theosanalytics/
 
-## 🚀 Live Deployment
+## Pages
 
-This site is built for **GitHub Pages** — zero backend required, fully static, production-ready.
+| File | Content |
+| --- | --- |
+| `index.html` | Home: animated hero with a sample dashboard, services, portfolio preview, report anatomy, process, pricing, FAQ |
+| `services.html` | Seven services with scope, price, turnaround and a sample output for each |
+| `portfolio.html` | Eleven research analyses with sector and framework filters and a detail view for each |
+| `about.html` | Founder profile, principles, sources and tools |
+| `contact.html` | Enquiry form that opens an email to hello@theosanalytics.co |
+| `404.html` | Not-found page |
 
-### Deploy in 3 Steps
+## How to edit
 
-1. **Fork or upload** this repository to your GitHub account
-2. Go to **Settings → Pages → Source → Deploy from branch → main / (root)**
-3. Your site goes live at: `https://yourusername.github.io/theosanalytics`
+**Portfolio entries:** edit `assets/js/data.js`. Add, change or remove an analysis there; the portfolio page and the home page both read it.
 
-### Custom Domain (e.g. theosanalytics.co)
-
-1. Add a file named `CNAME` in the root containing just: `theosanalytics.co`
-2. In your domain registrar (Namecheap / GoDaddy / Cloudflare), add these DNS records:
-   ```
-   Type: A    Name: @    Value: 185.199.108.153
-   Type: A    Name: @    Value: 185.199.109.153
-   Type: A    Name: @    Value: 185.199.110.153
-   Type: A    Name: @    Value: 185.199.111.153
-   Type: CNAME Name: www Value: yourusername.github.io
-   ```
-3. Enable **Enforce HTTPS** in GitHub Pages settings
-
----
-
-## 📁 File Structure
+**Page text:** the pages in the repo root are generated from `src/`. Edit the file in `src/` (for example `src/services.html`), then run:
 
 ```
-theosanalytics/
-├── index.html              ← Main website (all sections)
-├── portfolio.html          ← Detailed portfolio & proposal
-├── emails.html             ← Outreach email playbook
-├── css/
-│   └── theme.css           ← CSS variables & overrides
-├── js/
-│   └── main.js             ← All JavaScript interactions
-├── assets/
-│   └── favicon.svg         ← Brand favicon
-├── CNAME                   ← Custom domain (edit this)
-├── sitemap.xml             ← SEO sitemap
-├── robots.txt              ← Search engine config
-└── README.md               ← This file
+python3 tools/build.py
 ```
 
----
+Commit the regenerated files. The shared header and footer live in `src/_layout.html`.
 
-## ✏️ How to Edit Content
+**Colours and type:** the tokens are at the top of `assets/css/site.css`. Light and dark themes are both defined there.
 
-### Change company name or contact details
-Search for these strings in `index.html` and replace:
-- `hello@theosanalytics.co` → your real email
-- `26 Broadway, Manhattan` → your address
-- `theosanalytics.co` → your domain
+**Email address:** change `EMAIL` in `tools/build.py` and `EMAIL` in `assets/js/site.js`, then rebuild.
 
-### Change colours (brand palette)
-Open `css/theme.css` and edit the `:root` variables:
-```css
-:root {
-  --electric: #2563eb;   /* Primary blue */
-  --teal:     #0891b2;   /* Secondary teal */
-  --gold:     #d97706;   /* Accent gold */
-  --navy:     #0a1628;   /* Dark navy */
-}
-```
+## Custom domain
 
-### Add/remove case studies
-In `index.html`, find `<!-- CASE STUDIES -->` and duplicate or delete `.pb` blocks.
+The `CNAME` file was removed from this repository earlier, so the site serves from the `github.io` address. To use `theosanalytics.co`:
 
-### Update pricing
-Search for `$150`, `$750`, `$3,500` and update to your desired amounts.
+1. Add a file named `CNAME` in the repository root containing `theosanalytics.co`.
+2. At your domain registrar, add four `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` record for `www` pointing to `theos-analytics1.github.io`.
+3. In the repository, open Settings, then Pages, and turn on Enforce HTTPS.
+4. Change `SITE_URL` in `tools/build.py` to `https://theosanalytics.co`, rebuild and commit. This updates canonical links, the sitemap and the social preview image URL.
 
-### Update the proposal client name
-In `portfolio.html`, find `Godrej Group` and replace with your client name.
+## Notes
 
----
-
-## 🎨 Tech Stack
-
-| Technology | Purpose |
-|------------|---------|
-| HTML5 | Structure & semantic markup |
-| CSS3 (Custom Properties) | Advanced styling & animations |
-| Vanilla JavaScript | Interactions, charts, scroll effects |
-| SVG | All data visualisations & charts |
-| Google Fonts | Syne + Inter + DM Mono |
-| GitHub Pages | Free hosting & SSL |
-
-**No frameworks. No dependencies. No build step required.**
-
----
-
-## 📧 Making the Contact Form Work
-
-The form currently shows a success animation only. To make it send real emails:
-
-### Option A — Formspree (Free, recommended)
-1. Go to [formspree.io](https://formspree.io) and create a free account
-2. Create a new form and copy your endpoint URL
-3. In `js/main.js`, find `handleSubmit()` and replace with:
-```javascript
-async function handleSubmit(e) {
-  e.preventDefault();
-  const form = e.target.closest('.form-grid');
-  const data = new FormData(form);
-  await fetch('https://formspree.io/f/YOUR_ID', {
-    method: 'POST', body: data,
-    headers: { 'Accept': 'application/json' }
-  });
-  // success handling...
-}
-```
-
-### Option B — Netlify Forms
-Deploy to Netlify instead of GitHub Pages and add `data-netlify="true"` to the form element.
-
----
-
-## 🔍 SEO Setup
-
-Edit these in `index.html` `<head>` section:
-```html
-<meta name="description" content="Your custom description here">
-<meta property="og:title" content="Theos Analytics | ...">
-<meta property="og:image" content="https://yoursite.com/assets/og-image.png">
-```
-
-Update `sitemap.xml` with your real domain before going live.
-
----
-
-## 📱 Browser Support
-
-- Chrome 90+ ✅
-- Firefox 88+ ✅
-- Safari 14+ ✅
-- Edge 90+ ✅
-- Mobile (iOS/Android) ✅
-
----
-
-## 📞 Support
-
-**Theos Analytics**  
-hello@theosanalytics.co  
-26 Broadway, Manhattan, New York, NY 10004
-
----
-
-*Built for GitHub Pages · © 2026 Theos Analytics LLC*
+- The contact form has no server. It opens the visitor's email app with the brief filled in. For form submissions that arrive without an email app, connect a form service such as Formspree and post to it from `assets/js/site.js`.
+- The dashboard on the home page and the sample outputs on the services page use illustrative figures and are labelled as samples.
+- Portfolio analyses are independent research based on published sources. Company names belong to their owners.
