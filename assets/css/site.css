@@ -506,7 +506,7 @@ h1, h2, h3, h4 {
 
 /* Final readability and interaction refinements */
 .marquee-t span { cursor: default; transition: transform .32s ease, box-shadow .32s ease, border-color .32s ease; }
-.marquee-t span:hover { animation-play-state: paused; transform: translate3d(12px,-12px,0) scale(1.04); border-color: rgba(53,217,206,.55); box-shadow: 0 22px 48px rgba(0,0,0,.38), 0 0 24px rgba(53,217,206,.12); }
+.marquee-t span:hover { animation: toolkitHover 1.25s ease-in-out infinite alternate; border-color: rgba(53,217,206,.55); box-shadow: 0 22px 48px rgba(0,0,0,.38), 0 0 24px rgba(53,217,206,.12); }
 .vision-copy { margin-top:20px; color:var(--ink-2); font-size:1.05rem; line-height:1.8; text-align:justify; text-justify:inter-word; }
 .vision-copy + .vision-copy { margin-top:20px; }
 .lead, .card p, .svc p, .svc .checks, .svc .checks li, .val p, .faq details p, .foot p { color:#c2cce2; font-size:1rem; line-height:1.75; }
@@ -514,3 +514,6 @@ h1, h2, h3, h4 {
 .svc-meta .tag { color:#d5def3; font-size:.78rem; font-weight:600; }
 .svc-viz .muted { color:#c2cce2; }
 .price, .prices, .price-card { display:none !important; }
+
+@keyframes toolkitHover { from { transform:translate3d(0,-2px,0) scale(1); } to { transform:translate3d(14px,-14px,0) scale(1.05); } }
+.vision-copy, main p { text-align:justify; text-justify:inter-word; }
