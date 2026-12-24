@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d20"/><stop offset=".55" stop-color="#111c3b"/><stop offset="1" stop-color="#092b39"/></linearGradient>
+ <linearGradient id="line" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#32d6c5"/><stop offset=".55" stop-color="#7b6cff"/><stop offset="1" stop-color="#b6a7ff"/></linearGradient>
+ <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7b6cff" stop-opacity=".35"/><stop offset="1" stop-color="#32d6c5" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" rx="0" fill="url(#bg)"/>
+<circle cx="990" cy="120" r="260" fill="#6c62ff" opacity=".12"/>
+<circle cx="160" cy="590" r="270" fill="#24d6c3" opacity=".08"/>
+<g opacity=".14" stroke="#8293c6" stroke-width="1"><path d="M650 120H1120M650 220H1120M650 320H1120M650 420H1120M650 520H1120"/></g>
+<g transform="translate(78 78)">
+ <rect width="66" height="66" rx="17" fill="#7667ff"/>
+ <circle cx="33" cy="33" r="19" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M33 17v17l11 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="33" cy="34" r="4.5" fill="#32d6c5" stroke="#fff" stroke-width="1.5"/>
+ <text x="86" y="43" fill="#f2f5ff" font-family="Arial,sans-serif" font-size="32" font-weight="700">THEOS ANALYTICS</text>
+</g>
+<text x="82" y="270" fill="#f5f6ff" font-family="Arial,sans-serif" font-size="66" font-weight="700">Business intelligence.</text>
+<text x="82" y="348" fill="#bcb2ff" font-family="Arial,sans-serif" font-size="66" font-weight="700">Strategic advantage.</text>
+<text x="84" y="410" fill="#a9b7d5" font-family="Arial,sans-serif" font-size="25">Research, analytics and insight that move decisions forward.</text>
+<g filter="url(#glow)">
+ <path d="M680 490L760 425L830 448L905 340L970 365L1060 215L1130 145" fill="none" stroke="url(#line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M680 490L760 425L830 448L905 340L970 365L1060 215L1130 145L1130 540L680 540Z" fill="url(#fill)"/>
+ <circle cx="1130" cy="145" r="11" fill="#32d6c5" stroke="#fff" stroke-width="4"/>
+</g>
+<rect x="82" y="490" width="240" height="54" rx="27" fill="#7b6cff"/>
+<text x="202" y="525" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">THE INTELLIGENCE EDGE</text>
+</svg>
