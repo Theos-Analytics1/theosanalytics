@@ -483,3 +483,8 @@ body { background:radial-gradient(ellipse at 14% 0%,rgba(73,92,218,.14),transpar
 .float-top { width:48px; min-width:48px; height:48px; padding:0; background:#172441; color:#e9efff; border:1px solid rgba(160,181,226,.18); }
 @media(max-width:520px) { .floating-actions { right:14px; bottom:14px; } .float-action { height:46px; min-width:46px; } .float-contact span { display:none; } }
 @media(prefers-reduced-motion:reduce) { .marquee-t span { animation:none !important; } }
+
+/* Keep the interface intentionally dark and remove decorative chart grids. */
+#themeBtn { display:none !important; }
+.matrix { background-image:none !important; }
+.chart .grid { display:none !important; }
