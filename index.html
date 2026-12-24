@@ -59,6 +59,16 @@
 <main id="main">
 <section class="hero" id="top" style="padding-bottom:0">
   <div class="aura"></div>
+  <div class="hero-background-carousel" data-carousel aria-label="Theos Analytics visual showcase">
+    <div class="hero-background-track">
+      <figure class="hero-background-slide"><img src="Images/theos-slide-01.jpg.webp" alt="" fetchpriority="high"></figure>
+      <figure class="hero-background-slide"><img src="Images/theos-slide-02.jpg.png" alt="" loading="lazy"></figure>
+      <figure class="hero-background-slide"><img src="Images/theos-slide-03.jpg.webp" alt="" loading="lazy"></figure>
+      <figure class="hero-background-slide"><img src="Images/theos-slide-04.jpg.webp" alt="" loading="lazy"></figure>
+    </div>
+    <div class="hero-background-shade"></div>
+  </div>
+
   <div class="wrap">
     <div class="badge in" style="--d:0s;--y:10px"><i></i> Business intelligence &amp; strategic research · Accepting new engagements</div>
     <h1 class="in" style="--d:.1s">Intelligence that gives you the <em>edge</em>.</h1>
@@ -127,48 +137,6 @@
     </div>
   </div>
 </section>
-
-<section class="photo-carousel-section" aria-label="Theos Analytics homepage image carousel">
-  <div class="wrap">
-    <div class="photo-carousel-heading"><div class="eyebrow">Inside the work</div><h2>Research, analysis and <em>clearer decisions</em>.</h2><p>Explore the people, dashboards and collaborative thinking behind our work.</p></div>
-    <div class="photo-carousel" data-carousel aria-roledescription="carousel" aria-label="Theos Analytics homepage image carousel">
-      <div class="photo-carousel-track">
-        <figure class="photo-slide"><img src="Images/theos-slide-01.jpg.webp" alt="Theos Analytics research and business intelligence visual 1" loading="eager"></figure>
-        <figure class="photo-slide"><img src="Images/theos-slide-02.jpg.png" alt="Theos Analytics research and business intelligence visual 2" loading="lazy"></figure>
-        <figure class="photo-slide"><img src="Images/theos-slide-03.jpg.webp" alt="Theos Analytics research and business intelligence visual 3" loading="lazy"></figure>
-        <figure class="photo-slide"><img src="Images/theos-slide-04.jpg.webp" alt="Theos Analytics research and business intelligence visual 4" loading="lazy"></figure>
-      </div>
-      <button class="photo-carousel-arrow prev" type="button" aria-label="Previous image">‹</button>
-      <button class="photo-carousel-arrow next" type="button" aria-label="Next image">›</button>
-      <div class="photo-carousel-dots" aria-label="Choose image"><button type="button" aria-label="Show image 1" aria-current="true"></button><button type="button" aria-label="Show image 2" ></button><button type="button" aria-label="Show image 3" ></button><button type="button" aria-label="Show image 4" ></button></div>
-    </div>
-  </div>
-</section>
-<script>
-document.querySelectorAll('[data-carousel]').forEach(function(root){
- const track=root.querySelector('.photo-carousel-track');
- const slides=[...track.children];
- const dots=[...root.querySelectorAll('.photo-carousel-dots button')];
- const prev=root.querySelector('.prev'), next=root.querySelector('.next');
- let index=0,timer=null;
- function show(n){
-   index=(n+slides.length)%slides.length;
-   track.style.transform='translateX(-'+(index*100)+'%)';
-   dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===index?'true':'false'));
- }
- function start(){stop();timer=setInterval(()=>show(index+1),2000);}
- function stop(){if(timer)clearInterval(timer);timer=null;}
- prev.addEventListener('click',()=>{show(index-1);start();});
- next.addEventListener('click',()=>{show(index+1);start();});
- dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
- root.addEventListener('mouseenter',stop);
- root.addEventListener('mouseleave',start);
- root.addEventListener('focusin',stop);
- root.addEventListener('focusout',start);
- document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
- show(0);start();
-});
-</script>
 
 <section id="about">
   <div class="wrap">
@@ -315,6 +283,19 @@ document.querySelectorAll('[data-carousel]').forEach(function(root){
     <div class="legal"><span>© 2026 Theos Analytics. All rights reserved.</span><span>Company names in the portfolio belong to their owners.</span></div>
   </div>
 </footer>
+<script>
+(function(){
+ const root=document.querySelector('.hero-background-carousel');
+ if(!root)return;
+ const track=root.querySelector('.hero-background-track');
+ const slides=[...track.children];
+ let index=0;
+ function show(n){index=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(index*100)+'%)';}
+ show(0);
+ window.setInterval(()=>show(index+1),2000);
+})();
+</script>
+
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
 <div class="floating-actions" aria-label="Quick actions">
