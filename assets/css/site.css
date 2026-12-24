@@ -550,3 +550,30 @@ h1, h2, h3, h4 {
 .hero .frame { background:rgba(8,15,30,.78); backdrop-filter:blur(12px); border-color:rgba(184,200,235,.26); }
 .hero .marquee { position:relative; z-index:2; }
 @media(prefers-reduced-motion:reduce){.hero-background-track{transition:none}}
+
+/* Keep the rotating photo backdrop behind the hero message and call-to-action only. */
+.hero { background:transparent !important; }
+.hero-background-carousel {
+  inset:0 0 auto 0;
+  height:clamp(340px, 36vw, 455px);
+}
+.hero-background-shade {
+  background:linear-gradient(90deg,rgba(4,9,22,.90) 0%,rgba(4,9,22,.78) 52%,rgba(4,9,22,.62) 100%),
+             linear-gradient(180deg,rgba(4,9,22,.42) 0%,rgba(4,9,22,.26) 58%,rgba(4,9,22,.96) 100%);
+}
+.hero > .wrap { padding-top:1px; }
+.hero > .wrap > .badge,
+.hero > .wrap > h1,
+.hero > .wrap > .sub,
+.hero > .wrap > .btn-row { position:relative; z-index:3; }
+.hero > .wrap > .badge { text-shadow:0 1px 12px rgba(0,0,0,.5); }
+.hero > .wrap > h1,
+.hero > .wrap > .sub { text-shadow:0 2px 18px rgba(0,0,0,.48); }
+.hero > .wrap > .btn-row { filter:drop-shadow(0 5px 16px rgba(0,0,0,.28)); }
+@media(max-width:700px) {
+  .hero-background-carousel { height:clamp(440px, 118vw, 590px); }
+  .hero-background-shade {
+    background:linear-gradient(90deg,rgba(4,9,22,.88),rgba(4,9,22,.72)),
+               linear-gradient(180deg,rgba(4,9,22,.32),rgba(4,9,22,.96));
+  }
+}
