@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theos-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');document.documentElement.setAttribute('data-theme','dark');try{var t=localStorage.getItem('theos-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 
 </head>
 <body>
@@ -117,5 +117,9 @@
 </footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
+<div class="floating-actions" aria-label="Quick actions">
+  <a class="float-action float-contact" href="contact.html" aria-label="Contact Theos Analytics" title="Contact Theos Analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg><span>Let's talk</span></a>
+  <a class="float-action float-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></a>
+</div>
 </body>
 </html>
