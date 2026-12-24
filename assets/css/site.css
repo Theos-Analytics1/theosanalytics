@@ -671,3 +671,49 @@ footer { background:#f5f9ff !important; }
 .page-hero { background:linear-gradient(135deg,#f4f8ff,#fff 65%) !important; }
 .page-hero h1 { color:#10213d !important; }
 .photo-carousel-section { background:#fff; }
+
+
+/* Final site-wide light theme enforcement */
+:root, :root[data-theme="dark"], :root[data-theme="light"] {
+  color-scheme:light !important;
+  --bg:#ffffff !important;
+  --surface:#ffffff !important;
+  --surface-2:#f1f6ff !important;
+  --ink:#101b32 !important;
+  --ink-2:#243b62 !important;
+  --muted:#526581 !important;
+  --rule:#dce6f5 !important;
+  --accent:#1769e8 !important;
+  --accent-ink:#ffffff !important;
+  --accent-soft:rgba(23,105,232,.11) !important;
+  --navy:#102b55 !important;
+}
+html, body, main { background-color:#fff !important; color:#101b32 !important; }
+body { background:#fff !important; }
+main > section:not(.hero) { background-color:#fff !important; }
+header.nav { background:#fff !important; }
+.nav.scrolled { background:rgba(255,255,255,.96) !important; }
+.nav-links, .nav-links a { color:#263b5d !important; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color:#1769e8 !important; }
+.page-hero { background:linear-gradient(135deg,#eef5ff 0%,#fff 78%) !important; }
+.hero { background:#fff !important; }
+.hero-background-shade {
+ background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.88) 54%,rgba(255,255,255,.72) 100%),
+            linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.96)) !important;
+}
+.hero h1, .hero h2, .hero h3, .page-hero h1 { color:#10213d !important; }
+.hero .sub, .hero p, .page-hero .lead { color:#304766 !important; }
+.hero .badge { background:#fff !important; color:#174b91 !important; }
+.hero .frame { background:rgba(255,255,255,.96) !important; }
+.card, .wcard, .form, .facts, .d-card, .kpi, .pillar, .way, .svc, .service-card {
+ background:#fff !important;
+ color:#10213d !important;
+ border-color:#dce6f5 !important;
+}
+.card p, .wcard p, .svc p, .lead, .vision-copy, .vision-statement { color:#344b6b !important; }
+h1,h2,h3,h4,h5,h6 { color:#10213d !important; }
+.btn.accent, .filters button[aria-pressed="true"] { background:#1769e8 !important; color:#fff !important; }
+.tag, .chip { background:#edf4ff !important; color:#23518d !important; border-color:#d0e0f7 !important; }
+.val { background:linear-gradient(135deg,#eaf3ff,#dff5f5) !important; color:#10213d !important; }
+.cta { background:linear-gradient(135deg,#e7f1ff,#e3f8f7) !important; color:#10213d !important; }
+footer { background:#f5f9ff !important; }
