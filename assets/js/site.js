@@ -5,6 +5,8 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EMAIL = 'hello@theosanalytics.co';
+  /* Paste a Formspree (or similar) endpoint here, e.g. 'https://formspree.io/f/xxxxxxxx', so enquiries are delivered straight to the inbox. While empty, the form opens the visitor's email app instead. */
+  var FORM_ENDPOINT = '';
   var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>';
 
   /* ---------- theme ---------- */
@@ -238,6 +240,13 @@
       var g = function (n) { return (form.elements[n].value || '').trim(); };
       var body = 'Name: ' + g('first') + ' ' + g('last') + '\nCompany: ' + g('company') + '\nEmail: ' + g('email') + '\nService of interest: ' + g('service') + '\n\nBrief:\n' + g('brief') + '\n';
       var subject = 'Enquiry: ' + g('service') + (g('company') ? ' (' + g('company') + ')' : '');
+      if (FORM_ENDPOINT) {
+        status.textContent = 'Sending...';
+        fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ name: g('first') + ' ' + g('last'), company: g('company'), email: g('email'), service: g('service'), message: g('brief'), _subject: subject, _replyto: g('email') }) })
+          .then(function (r) { if (!r.ok) throw new Error(); status.textContent = 'Thank you. Your enquiry has been sent and we will reply by email within 24 hours on weekdays.'; form.reset(); })
+          .catch(function () { status.textContent = 'We could not send that. Please email ' + EMAIL + ' directly.'; });
+        return;
+      }
       status.textContent = 'Your email app should open with the brief filled in. If it does not, copy the address above and paste the brief into a new message.';
       window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
